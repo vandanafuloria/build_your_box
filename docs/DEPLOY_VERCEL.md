@@ -49,13 +49,13 @@ npm run deploy:prod
 ## Local dev (Mac)
 
 Create `.env` from `.env.example` with **SHOPIFY_API_KEY** and **SHOPIFY_API_SECRET** from Dev Dashboard.
-Local sessions use **SQLite** (`prisma/dev.sqlite`) — you do **not** need Neon for `shopify app dev`.
+Production and Vercel use **PostgreSQL** (`DATABASE_URL` from Neon). For local `shopify app dev`, point `.env` at the same Neon URL (or a Neon branch) so sessions work.
 
 ```bash
 shopify app dev --store=prakrag.myshopify.com --use-localhost
 ```
 
-Before Vercel: change `prisma/schema.prisma` to `postgresql` + `env("DATABASE_URL")`, then run `prisma migrate deploy` against Neon.
+This repo includes `react-router.config.ts` with `@vercel/react-router` (required for Vercel SSR). After env vars are set, **Redeploy** from the Vercel dashboard.
 
 ### If Cloudflare tunnel fails (`max retries reached`)
 
