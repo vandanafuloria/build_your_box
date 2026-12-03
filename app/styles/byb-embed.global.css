@@ -1,0 +1,37 @@
+/*
+ * Embedded Shopify Admin injects aggressive link/button styles.
+ * Load globally (not CSS modules) so classes survive hydration.
+ */
+
+/* App Bridge reads these; they must not paint as giant blue bars in the iframe */
+s-app-nav {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+s-app-nav s-link,
+s-app-nav s-link::part(link) {
+  display: block !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  color: transparent !important;
+}
+
+.bybShell a,
+.bybShell a:visited,
+.bybShell a:hover {
+  text-decoration: none;
+}
+
+.bybShell button {
+  font-family: inherit;
+}

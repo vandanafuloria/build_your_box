@@ -1,0 +1,36 @@
+# Copy to shopify.app.production.toml and set your real Vercel URL after first deploy.
+# Deploy: npm run deploy:prod
+
+client_id = "819b5dbdaf10f97dd3861f6d1d14c551"
+name = "build-your-box"
+application_url = "https://YOUR-APP.vercel.app"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = false
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2027-01"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "/webhooks/app/uninstalled"
+
+[[webhooks.subscriptions]]
+topics = ["app/scopes_update"]
+uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+scopes = "read_products,write_metaobject_definitions,write_metaobjects,write_products,write_app_proxy"
+
+[auth]
+redirect_urls = [
+  "https://YOUR-APP.vercel.app/auth/callback",
+  "https://YOUR-APP.vercel.app/api/auth/callback"
+]
+
+[app_proxy]
+url = "/byb-proxy"
+subpath = "build-your-box"
+prefix = "apps"

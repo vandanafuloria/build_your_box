@@ -1,0 +1,151 @@
+{%- liquid
+  assign placement = shop.metafields.app.byb_placement.value
+  assign config = shop.metafields.app.byb_storefront.value
+  assign show = false
+  assign current_suffix = template.suffix | default: ''
+  assign mode = placement.mode | default: 'template_suffix'
+
+  if placement == blank
+    assign mode = 'template_suffix'
+  endif
+
+  if mode == 'all'
+    assign show = true
+    if placement.exclude_handles != blank
+      for h in placement.exclude_handles
+        if h == product.handle
+          assign show = false
+        endif
+      endfor
+    endif
+  elsif mode == 'selected'
+    if placement.product_handles != blank
+      for h in placement.product_handles
+        if h == product.handle
+          assign show = true
+        endif
+      endfor
+    endif
+  elsif mode == 'template_suffix'
+    if placement.include_default_template != false and current_suffix == ''
+      assign show = true
+    endif
+    assign suffix_list = placement.template_suffixes
+    if suffix_list == blank and placement.template_suffix != blank
+      assign suffix_list = placement.template_suffix | split: ','
+    endif
+    if suffix_list == blank
+      assign suffix_list = 'build-your-box' | split: ','
+    endif
+    if suffix_list != blank
+      for s in suffix_list
+        assign suffix_clean = s | strip
+        if suffix_clean == current_suffix
+          assign show = true
+        endif
+      endfor
+    endif
+  elsif mode == 'collection'
+    if placement.collection_handles != blank
+      for target_handle in placement.collection_handles
+        for c in product.collections
+          if c.handle == target_handle
+            assign show = true
+          endif
+        endfor
+      endfor
+    endif
+  endif
+
+  assign design = shop.metafields.app.byb_design.value
+  assign btn_label = block.settings.button_label | default: 'Build Your Box'
+  assign modal_title = config.heading | default: block.settings.modal_title | default: 'Build Your Box'
+-%}
+
+{%- if show -%}
+  <div
+    class="byb-app-block"
+    data-byb-root
+    data-product-handle="{{ product.handle }}"
+    data-product-id="{{ product.id }}"
+    data-template-suffix="{{ current_suffix }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if request.design_mode -%}
+      <p class="byb-app-block__hint">
+        Template: <strong>{% if current_suffix != blank %}{{ current_suffix }}{% else %}default{% endif %}</strong>
+        — visible to customers on this template. Configure products in the app (Create Box + Publish).
+      </p>
+    {%- endif -%}
+
+    <button type="button" class="byb-app-block__trigger" data-byb-open>
+      {{ btn_label | escape }}
+    </button>
+
+    <script type="application/json" data-byb-config>
+      {{ config | json }}
+    </script>
+    <script type="application/json" data-byb-design>
+      {% if design != blank %}{{ design | json }}{% else %}{}{% endif %}
+    </script>
+    <script type="application/json" data-byb-placement>
+      {{ placement | json }}
+    </script>
+
+    <div class="byb-app-block__modal" data-byb-modal hidden>
+      <div class="byb-app-block__dialog" role="dialog" aria-modal="true" aria-label="{{ modal_title | escape }}">
+        <div class="byb-app-block__header">
+          <h2 class="byb-app-block__title">{{ modal_title | escape }}</h2>
+          <button type="button" class="byb-app-block__close" data-byb-close aria-label="Close">×</button>
+        </div>
+        {%- if config.description != blank -%}
+          <p class="byb-app-block__desc">{{ config.description | escape }}</p>
+        {%- endif -%}
+        <div class="byb-app-block__grid" data-byb-grid></div>
+        <p class="byb-app-block__count" data-byb-count></p>
+        <p class="byb-app-block__error" data-byb-error hidden role="alert"></p>
+        <div class="byb-app-block__footer">
+          <button type="button" class="byb-app-block__btn byb-app-block__btn--ghost" data-byb-close>Cancel</button>
+          <button type="button" class="byb-app-block__btn byb-app-block__btn--primary" data-byb-add disabled>
+            Add box to cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="byb-app-block__hint" {{ block.shopify_attributes }}>
+    Build Your Box is <strong>hidden</strong> on template
+    <strong>{% if current_suffix != blank %}{{ current_suffix }}{% else %}default{% endif %}</strong>
+    for shoppers. App → Settings → Placement: allow this template, or remove this block from the Default product
+    template and add it only on your Build Your Box template(s).
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Build Your Box button",
+  "target": "section",
+  "templates": ["product"],
+  "stylesheet": "byb-storefront.css",
+  "javascript": "byb-storefront.js",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Best practice: add this block only on product templates used for gift boxes (not Default product). Then in the app → Settings → Placement → Product template, list those template suffixes (e.g. build-your-box)."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Build Your Box"
+    },
+    {
+      "type": "text",
+      "id": "modal_title",
+      "label": "Modal title (fallback)",
+      "default": "Build Your Box"
+    }
+  ]
+}
+{% endschema %}

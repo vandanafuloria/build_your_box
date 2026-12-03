@@ -1,0 +1,232 @@
+.byb-app-block {
+  margin: 1rem 0;
+  --byb-trigger-bg: #8b3a4a;
+  --byb-trigger-text: #ffffff;
+  --byb-primary-bg: #8b3a4a;
+  --byb-primary-text: #ffffff;
+  --byb-modal-bg: #ffffff;
+  --byb-accent: #8b3a4a;
+  --byb-overlay: rgba(0, 0, 0, 0.45);
+  --byb-card-border-width: 2px;
+  --byb-card-border-radius: 12px;
+}
+
+.byb-app-block__hint {
+  font-size: 0.85rem;
+  color: #6d7175;
+  padding: 0.75rem;
+  border: 1px dashed #c9cccf;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.byb-app-block__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: var(--byb-trigger-bg);
+  color: var(--byb-trigger-text);
+  width: 100%;
+  max-width: 100%;
+}
+
+.byb-app-block__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--byb-overlay);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.byb-app-block__modal[hidden] {
+  display: none !important;
+}
+
+.byb-app-block__dialog {
+  background: var(--byb-modal-bg);
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+  max-height: 85vh;
+  overflow: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.18);
+}
+
+.byb-app-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 0.75rem;
+}
+
+.byb-app-block__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.byb-app-block__close {
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #555;
+}
+
+.byb-app-block__desc {
+  font-size: 0.875rem;
+  color: #6d7175;
+  margin: 0 0 0.75rem;
+}
+
+/* Tidy-style compact swatch grid */
+.byb-app-block__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 1rem;
+}
+
+.byb-app-block__card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-style: solid;
+  border-color: #e5e5e5;
+  border-width: var(--byb-card-border-width);
+  border-radius: var(--byb-card-border-radius);
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-width: 0;
+}
+
+.byb-app-block__card--selected {
+  border-color: var(--byb-accent);
+  box-shadow: none;
+}
+
+.byb-app-block__card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: max(0px, calc(var(--byb-card-border-radius) - 4px));
+  overflow: hidden;
+  background: #f2f2f2;
+  margin-bottom: 8px;
+}
+
+.byb-app-block__card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.byb-app-block__card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #111;
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.byb-app-block__card-price {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.byb-app-block__count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.byb-app-block__error {
+  color: #c70a24;
+  font-size: 0.85rem;
+}
+
+.byb-app-block__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5e5e5;
+}
+
+.byb-app-block__btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.byb-app-block__btn--primary {
+  background: var(--byb-primary-bg);
+  color: var(--byb-primary-text);
+  border-color: var(--byb-primary-bg);
+  flex: 1 1 auto;
+  max-width: 240px;
+}
+
+.byb-app-block__btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media screen and (min-width: 750px) {
+  .byb-app-block__modal {
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .byb-app-block__dialog {
+    width: min(60vw, 864px);
+    max-height: 72vh;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem 1.5rem;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+  }
+
+  .byb-app-block__title {
+    font-size: 1.05rem;
+  }
+
+  /* 5 per row like Tidy Twigs desktop */
+  .byb-app-block__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .byb-app-block__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

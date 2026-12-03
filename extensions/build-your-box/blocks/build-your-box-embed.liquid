@@ -1,0 +1,19 @@
+{%- comment -%}
+  App embed: shows under Theme settings → App embeds so merchants can find the app.
+  The visible button is the separate "Build Your Box button" app block (add below Buy buttons).
+{%- endcomment -%}
+
+{% schema %}
+{
+  "name": "Build Your Box",
+  "target": "body",
+  "stylesheet": "byb-storefront.css",
+  "javascript": "byb-storefront.js",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Step 1: Turn this embed ON. Step 2: Customize your product template → select the product section → Add block → Apps → \"Build Your Box button\" and place it below Add to cart."
+    }
+  ]
+}
+{% endschema %}
